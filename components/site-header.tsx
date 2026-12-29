@@ -1,12 +1,11 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { Crown, Menu, X } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { useState } from 'react'
+import { Crown, Menu, Phone, X } from 'lucide-react'
 
 const NAV_LINKS = [
   { label: 'Services', href: '/#services' },
-  { label: 'Packages', href: '/#packages' },
+  { label: 'Trailers & Packages', href: '/#trailers' },
   { label: 'Availability', href: '/#availability' },
   { label: 'Why Us', href: '/#why' },
   { label: 'How It Works', href: '/#how' },
@@ -15,99 +14,33 @@ const NAV_LINKS = [
 ]
 
 export function SiteHeader() {
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   return (
-    <header
-      className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-        scrolled
-          ? 'border-b border-border/60 bg-background/90 backdrop-blur-md'
-          : 'border-b border-transparent bg-transparent',
-      )}
-    >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:h-20 md:px-8">
-        <a
-          href="/"
-          className={cn(
-            'flex items-center gap-2.5 transition-colors',
-            scrolled ? 'text-foreground' : 'text-background',
-          )}
-        >
-          <Crown className="size-6 text-gold md:size-7" aria-hidden="true" />
-          <span className="font-serif text-lg font-semibold tracking-wide md:text-xl">
-            Elite Royal Flush
-          </span>
+    <header className="sticky top-0 z-50 bg-[#111111] text-[#F7F0DD] shadow-md">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-8 lg:px-10">
+        <a href="/#top" className="flex items-center gap-2" aria-label="Elite Royal Flush home">
+          <span className="flex size-9 items-center justify-center rounded-full bg-[#C9A227] text-[#111111]"><Crown className="size-5" aria-hidden="true" /></span>
+          <span className="font-serif text-lg leading-none sm:text-xl">Elite Royal Flush</span>
         </a>
-
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={cn(
-                'text-sm font-medium tracking-wide transition-colors hover:text-gold',
-                scrolled ? 'text-muted-foreground' : 'text-background/80',
-              )}
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav className="hidden items-center gap-5 xl:flex" aria-label="Primary">
+          {NAV_LINKS.map((link) => (<a key={link.label} href={link.href} className="text-sm font-medium transition hover:text-[#C9A227]">{link.label}</a>))}
         </nav>
-
         <div className="flex items-center gap-2">
-          <a
-            href="/#deposit"
-            className="hidden rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-gold-foreground transition-transform hover:scale-[1.03] sm:inline-flex"
-          >
-            Make a Deposit
-          </a>
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-            className={cn(
-              'inline-flex size-10 items-center justify-center rounded-full transition-colors lg:hidden',
-              scrolled ? 'text-foreground hover:bg-muted' : 'text-background hover:bg-background/10',
-            )}
-          >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
+          <a href="tel:+14422580122" className="flex items-center gap-1.5 rounded-full border border-[#C9A227]/60 px-3 py-2 text-sm font-bold transition hover:bg-[#C9A227] hover:text-[#111111]" aria-label="Call Elite Royal Flush at 442-258-0122"><Phone className="size-4" aria-hidden="true" />442-258-0122</a>
+          <a href="/#deposit" className="hidden rounded-full bg-[#C9A227] px-4 py-2 text-sm font-bold text-[#111111] transition hover:bg-[#F7F0DD] lg:block">Make a Deposit</a>
+          <button type="button" onClick={() => setOpen((value) => !value)} className="rounded-full p-2 transition hover:bg-white/10 xl:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>{open ? <X className="size-6" /> : <Menu className="size-6" />}</button>
         </div>
       </div>
-
-      {open && (
-        <div className="border-t border-border/60 bg-background/95 backdrop-blur-md lg:hidden">
-          <nav className="mx-auto flex max-w-6xl flex-col px-5 py-3" aria-label="Mobile">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="border-b border-border/50 py-3.5 text-base font-medium text-foreground last:border-0"
-              >
-                {link.label}
-              </a>
-            ))}
-            <a
-              href="/#deposit"
-              onClick={() => setOpen(false)}
-              className="mt-4 inline-flex items-center justify-center rounded-full bg-gold px-5 py-3 text-sm font-semibold text-gold-foreground"
-            >
-              Make a Deposit
-            </a>
-          </nav>
-        </div>
-      )}
+      {open ? (
+        <nav className="border-t border-[#F7F0DD]/15 px-5 py-4 xl:hidden" aria-label="Mobile">
+          <ul className="space-y-1">
+            {NAV_LINKS.map((link) => (<li key={link.label}><a href={link.href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 font-medium transition hover:bg-white/10 hover:text-[#C9A227]">{link.label}</a></li>))}
+            <li><a href="tel:+14422580122" className="block rounded-lg px-3 py-2.5 font-bold text-[#C9A227]">Call 442-258-0122</a></li>
+            <li><a href="mailto:eliteroyalflush7@gmail.com" className="block break-all rounded-lg px-3 py-2.5 font-medium">eliteroyalflush7@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/eliteroyalflush/" target="_blank" rel="noreferrer" className="block rounded-lg px-3 py-2.5 font-medium">@eliteroyalflush on Instagram</a></li>
+          </ul>
+        </nav>
+      ) : null}
     </header>
   )
 }

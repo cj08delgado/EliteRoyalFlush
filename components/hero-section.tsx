@@ -1,65 +1,25 @@
 import Image from 'next/image'
-import { Star } from 'lucide-react'
 
 export function HeroSection() {
   return (
-    <section id="top" className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
-      <Image
-        src="/images/hero-luxury-restroom.png"
-        alt="An Elite Royal Flush luxury restroom trailer set up at an elegant outdoor wedding at dusk"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover"
-      />
-      <div
-        className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-black/80"
-        aria-hidden="true"
-      />
-
-      <div className="relative mx-auto w-full max-w-6xl px-5 pt-28 pb-16 md:px-8 md:pt-32">
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-background/5 px-4 py-1.5 text-xs font-medium tracking-[0.2em] text-gold uppercase backdrop-blur-sm">
-            <Star className="size-3.5 fill-gold" aria-hidden="true" />
-            Premium Event Sanitation
-          </span>
-
-          <h1 className="mt-6 font-serif text-4xl leading-[1.05] font-semibold text-balance text-background sm:text-5xl md:text-6xl lg:text-7xl">
-            Luxury Restrooms. Wherever You Celebrate.
-          </h1>
-
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-background/80 md:text-xl">
-            Premium portable restroom solutions for events, businesses, and special occasions.
-          </p>
-
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
-              href="#deposit"
-              className="inline-flex items-center justify-center rounded-full bg-gold px-8 py-4 text-base font-semibold text-gold-foreground shadow-lg shadow-black/20 transition-transform hover:scale-[1.03]"
-            >
-              Make a Deposit
-            </a>
-            <a
-              href="#availability"
-              className="inline-flex items-center justify-center rounded-full border border-background/40 bg-background/5 px-8 py-4 text-base font-semibold text-background backdrop-blur-sm transition-colors hover:bg-background/15"
-            >
-              Check Availability
-            </a>
+    <section id="top" className="bg-[#F7F0DD] text-[#111111]">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-20">
+        <div>
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#9A7B14]">Luxury Portable Restrooms</p>
+          <h1 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl lg:text-6xl">Luxury Restrooms, Wherever Your Event Takes You</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#44403A]">Elevate weddings, corporate gatherings, and private events with climate-controlled luxury restroom trailers, hotel-quality finishes, and reliable delivery throughout Southern California.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#booking" className="rounded-full bg-[#111111] px-7 py-3.5 text-sm font-bold text-[#F7F0DD] transition hover:bg-[#C9A227] hover:text-[#111111]">Reserve Your Date</a>
+            <a href="#trailers" className="rounded-full border border-[#111111]/30 px-7 py-3.5 text-sm font-bold transition hover:border-[#C9A227] hover:text-[#9A7B14]">View Trailers &amp; Packages</a>
           </div>
-
-          <dl className="mt-14 flex flex-wrap gap-x-10 gap-y-4 text-background">
-            {[
-              { value: 'Spotless', label: 'Professionally cleaned' },
-              { value: 'On Time', label: 'Delivered & picked up' },
-              { value: 'Upscale', label: 'Event-ready presentation' },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <dt className="font-serif text-2xl font-semibold text-gold">{stat.value}</dt>
-                <dd className="mt-1 text-sm text-background/70">{stat.label}</dd>
-              </div>
-            ))}
-          </dl>
+          <p className="mt-6 text-base">Call or text <a href="tel:+14422580122" className="font-bold text-[#9A7B14] underline underline-offset-4">442-258-0122</a></p>
         </div>
+        <figure className="mx-auto w-full max-w-md">
+          <div className="overflow-hidden rounded-3xl shadow-xl">
+            <Image src="/images/28A79461-FCAD-4FD9-BB1D-D2D30EBA98C1-photo-85023913-CE7C-48B6-BA0B-A04CD37ED104.jpg" alt="Elite Royal Flush clean 3-stall luxury restroom trailer" width={900} height={1100} priority sizes="(max-width: 1024px) 100vw, 50vw" className="aspect-[4/5] w-full object-cover" />
+          </div>
+          <figcaption className="mt-3 text-sm font-semibold text-[#44403A]">Our clean 3-stall Elite Royal Flush trailer</figcaption>
+        </figure>
       </div>
     </section>
   )
